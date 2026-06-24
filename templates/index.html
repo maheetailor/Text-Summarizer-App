@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>AI Text Summarizer</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+<div class="container">
+
+    <h1>🤖 AI Text Summarizer</h1>
+
+    <form method="post" onsubmit="showLoader()">
+
+    <textarea
+        name="text"
+        placeholder="Paste your article here..."
+        required>{{input_text}}</textarea>
+
+    <button id="submitBtn" type="submit">
+        Generate Summary
+    </button>
+
+</form>
+
+<div id="loader" style="display:none;">
+    <div class="spinner"></div>
+    <p>Generating Summary...</p>
+</div>
+
+    {% if summary %}
+
+    <div class="result">
+        <h2>Summary</h2>
+        <p>{{summary}}</p>
+    </div>
+
+    {% endif %}
+
+</div>
+<script>
+function showLoader() {
+
+    document.getElementById("loader").style.display = "block";
+
+    document.getElementById("submitBtn").disabled = true;
+
+    document.getElementById("submitBtn").innerHTML =
+        "Generating Summary...";
+}
+</script>
+
+</body>
+</html>
